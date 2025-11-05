@@ -1,0 +1,40 @@
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+docs/
+specs/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+
+# Test files and coverage
+*_test.go
+coverage.*
+*.cover
+
+# Build artifacts
+*.exe
+*.test
+*.out
+
+# Logs
+*.log
+
+# Environment files
+.env*
+
+# Node modules (if any)
+node_modules/
+
+# Temporary files
+*.tmp
+tmp/
+temp/
+
+# Claude Code
+.claude/

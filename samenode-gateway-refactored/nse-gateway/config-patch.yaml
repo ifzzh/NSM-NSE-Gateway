@@ -1,0 +1,18 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nse-gateway-vpp
+spec:
+  template:
+    spec:
+      containers:
+        - name: nse
+          volumeMounts:
+            - mountPath: /etc/gateway/config.yaml
+              subPath: config.yaml
+              name: gateway-config-volume
+      volumes:
+        - name: gateway-config-volume
+          configMap:
+            name: gateway-config-file

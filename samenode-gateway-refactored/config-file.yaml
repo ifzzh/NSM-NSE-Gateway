@@ -1,0 +1,34 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: gateway-config-file
+data:
+    config.yaml: |
+        serviceName: "nse-composition"
+        defaultAction: "deny"
+        logLevel: "INFO"
+        gatewayRules:
+          - name: "allow-internal-network"
+            srcIpRanges:
+              - "10.0.0.0/8"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+            dstIpRanges:
+              - "0.0.0.0/0"
+            action: "permit"
+            priority: 100
+          - name: "allow-specific-subnet"
+            srcIpRanges:
+              - "172.16.1.0/24"
+            dstIpRanges:
+              - "172.16.1.0/24"
+            action: "permit"
+            priority: 90
+          - name: "deny-external"
+            srcIpRanges:
+              - "0.0.0.0/0"
+            dstIpRanges:
+              - "0.0.0.0/0"
+            action: "deny"
+            priority: 10

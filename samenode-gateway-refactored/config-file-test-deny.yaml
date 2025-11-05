@@ -1,0 +1,54 @@
+---
+# 测试用配置: 拒绝特定客户端 IP
+# 用途: 验证 Gateway ACL 拒绝规则功能
+# 使用方法:
+#   1. 备份原始配置: cp config-file.yaml config-file-backup.yaml
+#   2. 应用测试配置: cp config-file-test-deny.yaml config-file.yaml
+#   3. 重新部署: kubectl apply -k .
+#   4. 测试完成后恢复: cp config-file-backup.yaml config-file.yaml
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: gateway-config-file
+data:
+    config.yaml: |
+        serviceName: "nse-composition"
+        defaultAction: "deny"
+        logLevel: "INFO"
+        gatewayRules:
+          # 最高优先级: 拒绝测试客户端
+          - name: "deny-test-client"
+            srcIpRanges:
+              - "172.16.1.101/32"  # 客户端 alpine 的 IP
+            dstIpRanges:
+              - "0.0.0.0/0"
+            action: "deny"
+            priority: 200  # 最高优先级
+
+          # 原有规则保持不变
+          - name: "allow-internal-network"
+            srcIpRanges:
+              - "10.0.0.0/8"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+            dstIpRanges:
+              - "0.0.0.0/0"
+            action: "permit"
+            priority: 100
+
+          - name: "allow-specific-subnet"
+            srcIpRanges:
+              - "172.16.1.0/24"
+            dstIpRanges:
+              - "172.16.1.0/24"
+            action: "permit"
+            priority: 90
+
+          - name: "deny-external"
+            srcIpRanges:
+              - "0.0.0.0/0"
+            dstIpRanges:
+              - "0.0.0.0/0"
+            action: "deny"
+            priority: 10
